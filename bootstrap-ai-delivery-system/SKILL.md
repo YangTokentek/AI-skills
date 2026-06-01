@@ -84,7 +84,12 @@ Keep optional capabilities out of the first scaffold unless the user asks for th
 
 ## Intake
 
-Ask only what is needed to create a useful first version. Prefer one question at a time.
+Ask only what is needed to create a useful first version. Ask exactly one
+question at a time.
+
+Do not ask the user to fill every `TBD` up front. Treat unknowns as normal.
+Use `TBD` placeholders and keep moving unless the missing answer blocks the
+next concrete action.
 
 Gather:
 
@@ -98,6 +103,28 @@ Gather:
 8. First pilot feature candidate.
 
 If the user already provided enough information, proceed without asking.
+
+### TBD Handling
+
+When information is missing:
+
+1. Decide whether the missing value blocks scaffolding.
+2. If it does not block scaffolding, write `TBD` and continue.
+3. If it blocks scaffolding, ask one short question for that value only.
+4. After the user answers, continue until the next genuinely blocking unknown.
+
+Question order, when needed:
+
+1. Target directory/repo name
+2. Company or team name
+3. Issue tracker
+4. Main domain/product area
+5. Target code repos
+6. Test and release process
+7. First pilot feature
+
+Never send a long checklist of TBDs and ask the user to complete all of it.
+At the end, include a "First curation tasks" list for non-blocking TBDs.
 
 ## Workflow
 
@@ -165,7 +192,7 @@ After copying templates, scan and replace source-specific assumptions:
 - Environment names
 - Security/compliance assumptions
 
-If a template contains a concrete source-specific detail and the target-company equivalent is unknown, replace it with `TBD` and add it to "First curation tasks".
+If a template contains a concrete source-specific detail and the target-company equivalent is unknown, replace it with `TBD` and add it to "First curation tasks". Do not pause to ask about every replacement.
 
 For each placeholder, prefer "TBD" over invented facts. Add a short "First curation tasks" section listing missing company-specific inputs.
 
