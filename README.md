@@ -9,7 +9,7 @@ Personal Codex skills.
 This skill includes a bundled substrate template pack:
 
 ```text
-skills/bootstrap-ai-delivery-system/assets/templates/substrate/
+bootstrap-ai-delivery-system/assets/templates/substrate/
   AGENTS.md
   frontmatter-schemas.md
   agents/
@@ -34,7 +34,7 @@ organization, replace placeholders such as `<COMPANY_NAME>`,
 Copy a skill folder into your local Codex skills directory:
 
 ```bash
-cp -R skills/bootstrap-ai-delivery-system ~/.codex/skills/
+cp -R bootstrap-ai-delivery-system ~/.codex/skills/
 ```
 
 The installed skill should contain:
