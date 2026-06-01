@@ -87,9 +87,8 @@ Keep optional capabilities out of the first scaffold unless the user asks for th
 Ask only what is needed to create a useful first version. Ask exactly one
 question at a time.
 
-Do not ask the user to fill every `TBD` up front. Treat unknowns as normal.
-Use `TBD` placeholders and keep moving unless the missing answer blocks the
-next concrete action.
+Do not ask the user to fill every `TBD` up front. Treat unknowns as normal,
+but do not skip the minimum information needed for a useful first scaffold.
 
 Gather:
 
@@ -104,14 +103,36 @@ Gather:
 
 If the user already provided enough information, proceed without asking.
 
+### Minimum Useful Scaffold
+
+Before declaring the scaffold complete, the following fields must be either
+captured from the user's prompt or asked one at a time:
+
+1. Company or team name
+2. Target substrate repo name and location
+3. Git hosting owner or organization if GitHub/GitLab is used
+4. Issue tracker
+5. Target code repos
+6. Test and release process
+
+If the user already gave any of these values, use them. Do not ask again, and
+do not leave that value as `TBD` in generated docs.
+
+If one is missing, ask exactly one short question, wait for the answer, update
+the scaffold, then move to the next missing required field.
+
+The first pilot feature and security/compliance constraints are recommended
+but can remain `TBD` if the user wants to defer them.
+
 ### TBD Handling
 
 When information is missing:
 
-1. Decide whether the missing value blocks scaffolding.
-2. If it does not block scaffolding, write `TBD` and continue.
-3. If it blocks scaffolding, ask one short question for that value only.
-4. After the user answers, continue until the next genuinely blocking unknown.
+1. Decide whether it is part of the Minimum Useful Scaffold.
+2. If it is, ask one short question for that value only.
+3. If it is not, write `TBD` and add it to "First curation tasks".
+4. After the user answers, update the generated files before asking the next
+   missing required question.
 
 Question order, when needed:
 
