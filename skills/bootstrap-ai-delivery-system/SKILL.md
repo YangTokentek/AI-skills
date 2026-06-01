@@ -1,11 +1,11 @@
 ---
 name: bootstrap-ai-delivery-system
-description: Use this skill when setting up an AI-assisted software delivery substrate for a new company, team, or client. It adapts the generic PRD -> Design -> Refine -> Implement -> Distill workflow to that organization's domain, repos, coding standards, issue tracker, quality process, and pilot feature. Use it to scaffold a company-neutral system without copying another organization's private context.
+description: Use this skill when setting up an AI-assisted software delivery substrate for a new company, team, or client. It uses the bundled substrate template pack under assets/templates/substrate, adapts the generic PRD -> Design -> Refine -> Implement -> Distill workflow to that organization's domain, repos, coding standards, issue tracker, quality process, and pilot feature, and removes source-organization-specific content before delivery.
 ---
 
 # Bootstrap AI Delivery System
 
-Use this skill to create a new company's AI-assisted delivery substrate. The goal is to instantiate the pattern, not copy another company's content.
+Use this skill to create a new company's AI-assisted delivery substrate. The goal is to instantiate a proven pattern and bundled template pack, then make it company-neutral and target-company specific before delivery.
 
 ## Principle
 
@@ -24,6 +24,32 @@ Replace all company-specific context:
 - Test strategy, environments, and release gates
 - Security, compliance, and data handling constraints
 
+## Bundled Template Pack
+
+This skill includes reusable starter assets at:
+
+```text
+assets/templates/substrate/
+  AGENTS.md
+  frontmatter-schemas.md
+  agents/
+    context-gatherer.md
+    repo-explorer.md
+    reviewer.md
+  skills/
+    epic/SKILL.md
+    prd/SKILL.md
+    prototype/SKILL.md
+    design/SKILL.md
+    refine/SKILL.md
+    e2e-design/SKILL.md
+    implement/SKILL.md
+    e2e-implement/SKILL.md
+    distill/SKILL.md
+```
+
+Use these assets as the starting point when the user asks to create a real repo. Do not rewrite the pipeline skills from memory.
+
 ## Default Output
 
 Create or propose a repo shaped like:
@@ -40,16 +66,8 @@ Create or propose a repo shaped like:
     quality/
   epics/
     unassigned/epic.md
-  skills/
-    prd/SKILL.md
-    design/SKILL.md
-    refine/SKILL.md
-    implement/SKILL.md
-    distill/SKILL.md
-  agents/
-    context-gatherer.md
-    repo-explorer.md
-    reviewer.md
+  skills/        Copied from assets/templates/substrate/skills, then adapted
+  agents/        Copied from assets/templates/substrate/agents, then adapted
   docs/
     how-to-use.md
     frontmatter-schemas.md
@@ -95,7 +113,19 @@ Add optional skills only when they clearly match the company context.
 
 ### 2. Scaffold
 
-Create the directory tree and minimal documents. Use company-neutral names and placeholders where facts are unknown.
+Create the directory tree and copy the bundled template pack. Use company-neutral names and placeholders where facts are unknown.
+
+Use this copy pattern, adjusted for the target path:
+
+```bash
+mkdir -p <target>/{context/architecture,context/coding,context/domain,context/process,context/quality,docs,epics/unassigned}
+cp -R <this-skill>/assets/templates/substrate/skills <target>/
+cp -R <this-skill>/assets/templates/substrate/agents <target>/
+cp <this-skill>/assets/templates/substrate/AGENTS.md <target>/AGENTS.md
+cp <this-skill>/assets/templates/substrate/frontmatter-schemas.md <target>/docs/frontmatter-schemas.md
+```
+
+Then create or adapt the remaining starter docs.
 
 Required starter docs:
 
@@ -106,7 +136,7 @@ Required starter docs:
 - `context/*/README.md`: what belongs in each context area
 - `epics/unassigned/epic.md`: holding area for pilot solutions
 
-Required starter skills:
+Required starter skills for the lightweight path:
 
 - `/prd`: capture what the user needs
 - `/design`: system shape and contracts
@@ -114,9 +144,28 @@ Required starter skills:
 - `/implement`: per-task implementation discipline
 - `/distill`: learnings back into context
 
+Bundled optional skills can stay in the repo if they are clearly documented as optional, or be removed for a smaller pilot:
+
+- `/epic`
+- `/prototype`
+- `/e2e-design`
+- `/e2e-implement`
+
 ### 3. Adapt
 
 Do not mention any source company, prior client, or previous employer in generated files unless the user explicitly wants provenance notes.
+
+After copying templates, scan and replace source-specific assumptions:
+
+- Organization/repo names
+- GitHub org and issue URLs
+- Board/project names
+- Domain examples
+- Product-specific terminology
+- Environment names
+- Security/compliance assumptions
+
+If a template contains a concrete source-specific detail and the target-company equivalent is unknown, replace it with `TBD` and add it to "First curation tasks".
 
 For each placeholder, prefer "TBD" over invented facts. Add a short "First curation tasks" section listing missing company-specific inputs.
 
